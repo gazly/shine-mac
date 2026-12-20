@@ -1,0 +1,31 @@
+name: Publish Shine.dmg
+
+# Every time downloads/Shine.dmg changes on main, publish it as the latest GitHub Release,
+# so https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg always serves it.
+on:
+  push:
+    branches: [main]
+    paths: ['downloads/Shine.dmg', '.github/workflows/release.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="1.0.${{ github.run_number }}"
+          gh release create "v$VERSION" downloads/Shine.dmg \
+            --target "${{ github.sha }}" --latest \
+            --title "Shine $VERSION" \
+            --notes "Free download for macOS 14+ (Apple silicon and Intel).
+
+          **Install:** open Shine.dmg, drag Shine onto Applications. The first time, right-click Shine → Open → Open (the app isn't notarized by Apple yet).
+
+          SHA-256: \`$(shasum -a 256 downloads/Shine.dmg | cut -d' ' -f1)\`"

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shine · Make your Mac shine (free)</title>
+<meta name="description" content="A free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking. Apple silicon and Intel, macOS 14+.">
+<meta property="og:title" content="Shine · Make your Mac shine">
+<meta property="og:description" content="Free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking.">
+<meta property="og:image" content="https://gazly.github.io/shine-mac/assets/og.png">
+<meta property="og:url" content="https://gazly.github.io/shine-mac/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shine · Make your Mac shine">
+<meta name="twitter:description" content="Free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking.">
+<meta name="twitter:image" content="https://gazly.github.io/shine-mac/assets/og.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #100e1f; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.10);
+    --text: #f4f2ff; --muted: #b9b4d6;
+    --hero: linear-gradient(100deg, #5B8CFF, #8A5CFF 25%, #FF5C93 50%, #FF8A5B 70%, #FFC24B 85%, #2ED3A0);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .glow { position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(40vmax 40vmax at 80% 10%, rgba(255,92,147,.28), transparent 60%),
+      radial-gradient(45vmax 45vmax at 10% 60%, rgba(91,140,255,.25), transparent 60%),
+      radial-gradient(35vmax 35vmax at 70% 90%, rgba(46,211,160,.16), transparent 60%);
+    animation: drift 24s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(3vmax, -2vmax) scale(1.05); } }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .rounded { font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; }
+  header { text-align: center; padding: 88px 0 40px; }
+  header img.icon { width: 132px; height: 132px; filter: drop-shadow(0 18px 40px rgba(138,92,255,.45)); }
+  h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.02; margin: 18px 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+  h1 span { background: var(--hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); max-width: 620px; margin: 0 auto; }
+  .cta { margin: 34px 0 10px; display: inline-flex; align-items: center; gap: 12px;
+    padding: 20px 40px; border-radius: 20px; color: #fff; text-decoration: none;
+    font: 700 22px/1 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+    background: var(--hero); background-size: 200% 100%; animation: shimmer 6s linear infinite;
+    box-shadow: 0 14px 40px rgba(138,92,255,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; }
+  .cta:hover { transform: scale(1.03); box-shadow: 0 20px 50px rgba(255,92,147,.5); }
+  .cta:active { transform: scale(.96); }
+  @keyframes shimmer { to { background-position: 200% 0; } }
+  .meta { color: var(--muted); font-size: 14px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .pill { border: 1px solid var(--line); background: var(--card); padding: 7px 14px; border-radius: 999px; font-size: 14px; color: var(--muted); }
+  .shot { margin: 40px auto 0; max-width: 960px; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,.55); }
+  .shot img { display: block; width: 100%; }
+  section { padding: 80px 0 10px; }
+  h2 { font-size: clamp(30px, 4vw, 42px); margin: 0 0 10px; text-align: center; font-weight: 800; }
+  .sub { text-align: center; color: var(--muted); margin: 0 auto 36px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+    transition: transform .25s, border-color .25s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.22); }
+  .card .tile { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .g-storage { background: linear-gradient(135deg,#5B8CFF,#8A5CFF); }
+  .g-declutter { background: linear-gradient(135deg,#FF8A5B,#FF5C93); }
+  .g-health { background: linear-gradient(135deg,#2ED3A0,#1FA2FF); }
+  .g-security { background: linear-gradient(135deg,#FFC24B,#FF7A45); }
+  .g-gold { background: linear-gradient(135deg,#FFD86B,#E0A526); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 10px; }
+  .two img { width: 100%; border-radius: 16px; border: 1px solid var(--line); display: block; }
+  .steps { counter-reset: s; display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 18px 68px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 16px;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+    background: var(--hero); color: #fff; font-family: ui-rounded, -apple-system, sans-serif; }
+  code { background: rgba(255,255,255,.08); padding: 3px 7px; border-radius: 7px; font-size: 14px; word-break: break-all; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 0 auto 12px; max-width: 720px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { text-align: center; padding: 80px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .cta { font-size: 20px; padding: 18px 34px; }
+  @media (prefers-reduced-motion: reduce) { .glow, .cta { animation: none; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+
+<header>
+  <img class="icon" src="assets/icon.png" alt="Shine app icon">
+  <h1>Make your Mac <span>shine.</span></h1>
+  <p class="lead">A free, private Mac cleaner that feels like a game. Clear junk, find duplicates, check your security, and get confetti when you’re done.</p>
+  <a class="cta" id="download" href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg">⬇︎ Download for Mac · Free</a>
+  <div class="meta">macOS 14 Sonoma or later · Apple silicon &amp; Intel · 4 MB</div>
+  <div class="pills">
+    <span class="pill">🔒 No account</span><span class="pill">🙈 No tracking</span>
+    <span class="pill">🗑 Trash first, Put Back anytime</span><span class="pill">✨ 17 tools</span>
+  </div>
+  <div class="shot"><img src="assets/screen-home.png" alt="Shine home screen with Mac Health Score and Run Smart Care button"></div>
+</header>
+
+<section>
+  <h2>Everything your Mac needs, in one app</h2>
+  <p class="sub">One big button for the quick fix. Seventeen tools for when you want to dig in.</p>
+  <div class="grid">
+    <div class="card"><div class="tile g-storage">✨</div><h3>Smart Care</h3><p>One click runs five checks together: junk, dev leftovers, performance, malware and security.</p></div>
+    <div class="card"><div class="tile g-storage">🧹</div><h3>Cleanup</h3><p>Caches, logs and old temporary files. Apps rebuild what they need.</p></div>
+    <div class="card"><div class="tile g-storage">🛠</div><h3>For developers</h3><p>Xcode DerivedData, stale node_modules, npm/pip/Homebrew caches, and AI coding tool leftovers.</p></div>
+    <div class="card"><div class="tile g-storage">🗺</div><h3>Storage Map</h3><p>See every folder as a block sized by real space, plus what grew since last time.</p></div>
+    <div class="card"><div class="tile g-declutter">📄</div><h3>Duplicates &amp; Large Files</h3><p>Exact duplicates (one copy always stays) and your biggest forgotten files.</p></div>
+    <div class="card"><div class="tile g-declutter">📸</div><h3>Similar Photos</h3><p>Near-identical shots found on-device. Keep the best with ← →.</p></div>
+    <div class="card"><div class="tile g-declutter">🧩</div><h3>Apps &amp; Extensions</h3><p>Uninstall apps with all their leftovers, reset an app, review extensions and login items.</p></div>
+    <div class="card"><div class="tile g-health">⚡</div><h3>Performance</h3><p>Live gauges, heavy apps, startup items, flush DNS, reindex Spotlight.</p></div>
+    <div class="card"><div class="tile g-health">🔧</div><h3>Maintenance</h3><p>Rebuild Launch Services, clear font caches, refresh Quick Look and more.</p></div>
+    <div class="card"><div class="tile g-security">🛡</div><h3>Security &amp; Privacy</h3><p>FileVault, Firewall and Gatekeeper checks, adware scan, app permissions, browser traces, shredder.</p></div>
+    <div class="card"><div class="tile g-security">📊</div><h3>Menu bar</h3><p>Free space, memory, CPU, battery health and network speed at a glance.</p></div>
+    <div class="card"><div class="tile g-gold">🏆</div><h3>A little game</h3><p>Health Score, XP, a Feature Passport, streaks and badges. It rewards care, not deleting more.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Satisfying, and safe</h2>
+  <p class="sub">You review everything first. Removed files go to the Trash, and Put Back restores them in one click. System folders are locked. Nothing leaves your Mac.</p>
+  <div class="two">
+    <img src="assets/screen-smartcare.png" alt="Smart Care screen">
+    <img src="assets/screen-security.png" alt="Security checklist screen">
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install in a minute</h2>
+  <p class="sub">Shine isn’t notarized by Apple yet, so macOS asks once on first launch.</p>
+  <div class="steps">
+    <div class="step">Download <b>Shine.dmg</b> and open it.</div>
+    <div class="step">Drag <b>Shine</b> onto the <b>Applications</b> folder.</div>
+    <div class="step">Open Applications, <b>right-click Shine → Open</b>, then click <b>Open</b>.</div>
+    <div class="step">Follow the welcome screens to give Shine Full Disk Access (optional, but some tools see more).</div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. No trial, no account, no upsells.</p></details>
+  <details><summary>macOS says Shine “is damaged” or won’t open</summary><p>That’s the notarization warning. Run this in Terminal, then open Shine again:<br><code>xattr -dr com.apple.quarantine /Applications/Shine.app</code></p></details>
+  <details><summary>Does Shine send any data anywhere?</summary><p>No. All scans run on your Mac and Shine makes no network connections at all.</p></details>
+  <details><summary>Can I undo a cleanup?</summary><p>Yes. Everything goes to the Trash first and appears in Put Back, which restores it to where it was. Only the Shredder is permanent, and it asks twice.</p></details>
+  <details><summary>How do I uninstall it?</summary><p>Quit Shine from its menu bar icon, then drag it from Applications to the Trash.</p></details>
+</section>
+
+<footer>
+  <a class="cta" href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg">⬇︎ Download Shine · Free</a>
+  <p>Made with care for Macs everywhere. <a href="https://github.com/gazly/shine-mac" style="color:inherit">GitHub</a></p>
+</footer>
+
+</div>
+</body>
+</html>
