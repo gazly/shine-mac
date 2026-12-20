@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shine · Make your Mac shine (free)</title>
-<meta name="description" content="A free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking. Apple silicon and Intel, macOS 14+.">
+<title>Shine · Make your Mac or PC shine (free)</title>
+<meta name="description" content="A free, private Mac and Windows cleaner that feels like a game. 17 tools, no account, no tracking.">
 <meta property="og:title" content="Shine · Make your Mac shine">
-<meta property="og:description" content="Free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking.">
+<meta property="og:description" content="Free, private cleaner for Mac and Windows that feels like a game. 17 tools, no account, no tracking.">
 <meta property="og:image" content="https://gazly.github.io/shine-mac/assets/og.png">
 <meta property="og:url" content="https://gazly.github.io/shine-mac/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shine · Make your Mac shine">
-<meta name="twitter:description" content="Free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking.">
+<meta name="twitter:description" content="Free, private cleaner for Mac and Windows that feels like a game. 17 tools, no account, no tracking.">
 <meta name="twitter:image" content="https://gazly.github.io/shine-mac/assets/og.png">
 <link rel="icon" href="assets/icon.png">
 <style>
@@ -48,6 +48,9 @@
     background: var(--hero); background-size: 200% 100%; animation: shimmer 6s linear infinite;
     box-shadow: 0 14px 40px rgba(138,92,255,.45), inset 0 1px 0 rgba(255,255,255,.35);
     transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .cta.alt { background: linear-gradient(100deg, #1FA2FF, #2ED3A0 50%, #5B8CFF); background-size: 200% 100%; }
+  .cta.primary { order: -1; }
   .cta:hover { transform: scale(1.03); box-shadow: 0 20px 50px rgba(255,92,147,.5); }
   .cta:active { transform: scale(.96); }
   @keyframes shimmer { to { background-position: 200% 0; } }
@@ -94,10 +97,13 @@
 
 <header>
   <img class="icon" src="assets/icon.png" alt="Shine app icon">
-  <h1>Make your Mac <span>shine.</span></h1>
-  <p class="lead">A free, private Mac cleaner that feels like a game. Clear junk, find duplicates, check your security, and get confetti when you’re done.</p>
-  <a class="cta" id="download" href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg">⬇︎ Download for Mac · Free</a>
-  <div class="meta">macOS 14 Sonoma or later · Apple silicon &amp; Intel · 4 MB</div>
+  <h1>Make your computer <span>shine.</span></h1>
+  <p class="lead">A free, private cleaner for Mac and Windows that feels like a game. Clear junk, find duplicates, check your security, and get confetti when you’re done.</p>
+  <div class="ctas">
+    <a class="cta" id="dl-mac" href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg">⬇︎ Download for Mac</a>
+    <a class="cta alt" id="dl-win" href="https://github.com/gazly/shine-mac/releases/latest/download/ShineSetup-x64.exe">⬇︎ Download for Windows</a>
+  </div>
+  <div class="meta">Free · Mac: macOS 14+, Apple silicon &amp; Intel · Windows: 10 &amp; 11 (<a href="https://github.com/gazly/shine-mac/releases/latest/download/ShineSetup-arm64.exe" style="color:inherit">Arm version</a>)</div>
   <div class="pills">
     <span class="pill">🔒 No account</span><span class="pill">🙈 No tracking</span>
     <span class="pill">🗑 Trash first, Put Back anytime</span><span class="pill">✨ 17 tools</span>
@@ -135,29 +141,45 @@
 
 <section id="install">
   <h2>Install in a minute</h2>
-  <p class="sub">Shine isn’t notarized by Apple yet, so macOS asks once on first launch.</p>
+  <p class="sub"><b>Mac:</b> Shine isn’t notarized by Apple yet, so macOS asks once on first launch.</p>
   <div class="steps">
     <div class="step">Download <b>Shine.dmg</b> and open it.</div>
     <div class="step">Drag <b>Shine</b> onto the <b>Applications</b> folder.</div>
     <div class="step">Open Applications, <b>right-click Shine → Open</b>, then click <b>Open</b>.</div>
     <div class="step">Follow the welcome screens to give Shine Full Disk Access (optional, but some tools see more).</div>
   </div>
+  <p class="sub" style="margin-top:36px"><b>Windows:</b> Shine isn’t code-signed yet, so SmartScreen asks once.</p>
+  <div class="steps" style="counter-reset: s">
+    <div class="step">Download <b>ShineSetup-x64.exe</b> (or the Arm version for Surface Pro X and other Arm PCs) and open it.</div>
+    <div class="step">If Windows says “Windows protected your PC”, click <b>More info → Run anyway</b>.</div>
+    <div class="step">Click through the installer (no admin rights needed). Shine opens when it’s done.</div>
+    <div class="step">Shine lives in the tray next to the clock. Right-click its icon to quit.</div>
+  </div>
 </section>
 
 <section>
   <h2>Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. No trial, no account, no upsells.</p></details>
+  <details><summary>Windows says “Windows protected your PC”</summary><p>That’s SmartScreen being careful with new apps that aren’t code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>. Shine installs just for you and doesn’t need administrator rights.</p></details>
   <details><summary>macOS says Shine “is damaged” or won’t open</summary><p>That’s the notarization warning. Run this in Terminal, then open Shine again:<br><code>xattr -dr com.apple.quarantine /Applications/Shine.app</code></p></details>
   <details><summary>Does Shine send any data anywhere?</summary><p>No. All scans run on your Mac and Shine makes no network connections at all.</p></details>
   <details><summary>Can I undo a cleanup?</summary><p>Yes. Everything goes to the Trash first and appears in Put Back, which restores it to where it was. Only the Shredder is permanent, and it asks twice.</p></details>
-  <details><summary>How do I uninstall it?</summary><p>Quit Shine from its menu bar icon, then drag it from Applications to the Trash.</p></details>
+  <details><summary>How do I uninstall it?</summary><p><b>Mac:</b> quit Shine from its menu bar icon, then drag it from Applications to the Trash. <b>Windows:</b> Settings → Apps → Installed apps → Shine → Uninstall.</p></details>
 </section>
 
 <footer>
-  <a class="cta" href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg">⬇︎ Download Shine · Free</a>
+  <div class="ctas">
+    <a class="cta" href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg">⬇︎ Mac</a>
+    <a class="cta alt" href="https://github.com/gazly/shine-mac/releases/latest/download/ShineSetup-x64.exe">⬇︎ Windows</a>
+  </div>
   <p>Made with care for Macs everywhere. <a href="https://github.com/gazly/shine-mac" style="color:inherit">GitHub</a></p>
 </footer>
 
 </div>
+<script>
+  // Put the right download first for this visitor.
+  const ua = navigator.userAgent;
+  if (/Windows/i.test(ua)) { document.getElementById('dl-win').classList.add('primary'); }
+</script>
 </body>
 </html>

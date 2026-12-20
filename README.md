@@ -3,19 +3,21 @@
 </p>
 
 <h1 align="center">Shine</h1>
-<p align="center"><b>Make your Mac shine.</b><br>
-A free, private Mac cleaner that feels like a game. 17 tools, no account, no tracking.</p>
+<p align="center"><b>Make your computer shine.</b><br>
+A free, private cleaner for Mac and Windows that feels like a game. 17 tools, no account, no tracking.</p>
 
 <p align="center">
-  <a href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg"><b>⬇️ Download Shine for Mac (free)</b></a><br>
-  <sub>macOS 14 Sonoma or later · Apple silicon and Intel · 4 MB</sub>
+  <a href="https://github.com/gazly/shine-mac/releases/latest/download/Shine.dmg"><b>⬇️ Download for Mac</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/gazly/shine-mac/releases/latest/download/ShineSetup-x64.exe"><b>⬇️ Download for Windows</b></a><br>
+  <sub>Mac: macOS 14+, Apple silicon &amp; Intel · Windows 10 &amp; 11 (<a href="https://github.com/gazly/shine-mac/releases/latest/download/ShineSetup-arm64.exe">Arm version</a>, <a href="https://github.com/gazly/shine-mac/releases/latest/download/Shine-portable-x64.zip">portable</a>) · Website: <a href="https://gazly.github.io/shine-mac/">gazly.github.io/shine-mac</a></sub>
 </p>
 
 <p align="center">
   <img src="assets/screen-home.png" width="760" alt="Shine home screen with Mac Health Score and Run Smart Care button">
 </p>
 
-## Install
+## Install on Mac
 
 1. Download **Shine.dmg** and open it.
 2. Drag **Shine** onto the **Applications** folder.
@@ -26,6 +28,15 @@ A free, private Mac cleaner that feels like a game. 17 tools, no account, no tra
    xattr -dr com.apple.quarantine /Applications/Shine.app
    ```
 4. Follow the welcome screens to give Shine **Full Disk Access** (optional, but some tools see more with it).
+
+## Install on Windows
+
+1. Download **ShineSetup-x64.exe** (or **ShineSetup-arm64.exe** for Arm PCs like Surface Pro X) and open it.
+2. If Windows says **“Windows protected your PC”**, click **More info → Run anyway**. Shine isn’t code-signed yet.
+3. Click through the installer. No administrator rights are needed; Shine opens when it’s done.
+4. Shine keeps running in the tray next to the clock. Right-click its icon to quit.
+
+<p align="center"><img src="assets/screen-windows-home.png" width="700" alt="Shine on Windows"></p>
 
 ## What it does
 
@@ -65,6 +76,8 @@ All scans run on your Mac. Shine makes **no network connections**: no analytics,
 
 **Is it really free?** Yes.
 
-**Why does macOS warn me when I open it?** Apps from outside the App Store need to be notarized by Apple to open without a prompt. Shine isn't notarized yet, so right-click → Open the first time.
+**Why does Windows or macOS warn me when I open it?** Shine isn’t code-signed (Windows) or notarized (Mac) yet. On Windows click More info → Run anyway.
 
-**How do I uninstall Shine?** Quit it from the menu bar icon, then drag it from Applications to the Trash.
+**On Mac specifically:** Apps from outside the App Store need to be notarized by Apple to open without a prompt. Shine isn't notarized yet, so right-click → Open the first time.
+
+**How do I uninstall Shine?** Mac: quit it from the menu bar icon, then drag it from Applications to the Trash. Windows: Settings → Apps → Installed apps → Shine → Uninstall.
